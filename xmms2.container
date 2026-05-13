@@ -1,0 +1,21 @@
+[Unit]
+Description=xmms2 daemon
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/xmms2:latest
+ContainerName=xmms2
+UserNS=keep-id
+PublishPort=9667:9667
+Environment=PULSE_SERVER=unix:/run/pulse/native
+Volume=%t/pulse/native:/run/pulse/native
+Volume=%h/Music:/home/xmms2/Music:ro
+Volume=xmms2.volume:/home/xmms2/.config/xmms2
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
